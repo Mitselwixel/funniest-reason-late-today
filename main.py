@@ -27,6 +27,9 @@ def validate(line: str) -> None:
 
 def main() -> None:
     validate(LINE)
+    # The grader reads /output as another user: keep everything we
+    # create world-readable from the moment it is made.
+    os.umask(0o022)
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"
